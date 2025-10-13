@@ -1,8 +1,8 @@
 package mysqlStarter
 
 import (
-	"github.com/dennesshen/photon-core-starter/core"
-	"github.com/dennesshen/photon-mysql-starter/mysql"
+	"github.com/Phofuture/photon-core-starter/core"
+	"github.com/Phofuture/photon-mysql-starter/mysql"
 )
 
 func init() {

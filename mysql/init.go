@@ -4,10 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"github.com/dennesshen/photon-core-starter/configuration"
-	"github.com/dennesshen/photon-core-starter/log"
 	"time"
-	
+
+	"github.com/Phofuture/photon-core-starter/configuration"
+	"github.com/Phofuture/photon-core-starter/log"
+
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 )
@@ -27,17 +28,17 @@ func Start(ctx context.Context) (err error) {
 		log.Logger().Error(ctx, "failed to get database config", "error", err)
 		return
 	}
-	
+
 	if masterDb, err = connect(ctx, config.Database.Master); err != nil {
 		log.Logger().Error(ctx, "fail to connect master database", "error", err, "config", config)
 		return
 	}
-	
+
 	if slaveDb, err = connect(ctx, config.Database.Slave); err != nil {
 		log.Logger().Error(ctx, "fail to connect slave database", "error", err, "config", config)
 		return
 	}
-	
+
 	for _, action := range customAction {
 		if err = action(ctx, masterDb); err != nil {
 			log.Logger().Error(ctx, "failed to customize master database", "error", err)
@@ -63,7 +64,7 @@ func connect(ctx context.Context, connectData ConnectData) (db *gorm.DB, err err
 		log.Logger().Error(ctx, "failed to connect database", "error", err, "dsn", dsn)
 		return
 	}
-	
+
 	err = setConnectPool(ctx, db)
 	return
 }
@@ -76,19 +77,19 @@ func setConnectPool(ctx context.Context, db *gorm.DB) (err error) {
 		log.Logger().Error(ctx, "failed to use slave database with opentelemetery", "error", err)
 		return
 	}
-	
+
 	maxIdleConns := config.Database.Connection.MaxIdleConns
 	if maxIdleConns == 0 {
 		maxIdleConns = 10
 	}
 	sqlDB.SetMaxIdleConns(maxIdleConns)
-	
+
 	maxOpenConns := config.Database.Connection.MaxOpenConns
 	if maxOpenConns == 0 {
 		maxOpenConns = 50
 	}
 	sqlDB.SetMaxOpenConns(maxOpenConns)
-	
+
 	maxLifetime := config.Database.Connection.MaxLifetimeSecond
 	if maxLifetime == 0 {
 		maxLifetime = 600

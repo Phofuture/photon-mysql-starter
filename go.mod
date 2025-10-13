@@ -1,9 +1,9 @@
-module github.com/dennesshen/photon-mysql-starter
+module github.com/Phofuture/photon-mysql-starter
 
 go 1.23.0
 
 require (
-	github.com/dennesshen/photon-core-starter v1.0.3
+	github.com/Phofuture/photon-core-starter v1.0.1
 	gorm.io/driver/mysql v1.5.7
 	gorm.io/gorm v1.25.11
 )
