@@ -30,12 +30,12 @@ func Start(ctx context.Context) (err error) {
 	}
 
 	if masterDb, err = connect(ctx, config.Database.Master); err != nil {
-		log.Logger().Error(ctx, "fail to connect master database", "error", err, "config", config)
+		log.Logger().Error(ctx, "fail to connect master database", "error", err, "host", config.Database.Master.Host, "port", config.Database.Master.Port, "database", config.Database.Database)
 		return
 	}
 
 	if slaveDb, err = connect(ctx, config.Database.Slave); err != nil {
-		log.Logger().Error(ctx, "fail to connect slave database", "error", err, "config", config)
+		log.Logger().Error(ctx, "fail to connect slave database", "error", err, "host", config.Database.Slave.Host, "port", config.Database.Slave.Port, "database", config.Database.Database)
 		return
 	}
 
@@ -61,7 +61,7 @@ func connect(ctx context.Context, connectData ConnectData) (db *gorm.DB, err err
 		connectData.Port,
 		config.Database.Database)
 	if db, err = gorm.Open(mysql.Open(dsn)); err != nil {
-		log.Logger().Error(ctx, "failed to connect database", "error", err, "dsn", dsn)
+		log.Logger().Error(ctx, "failed to connect database", "error", err, "host", connectData.Host, "port", connectData.Port, "database", config.Database.Database)
 		return
 	}
 
